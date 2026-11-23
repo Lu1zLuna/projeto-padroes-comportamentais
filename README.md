@@ -38,9 +38,21 @@ java -cp out br.edu.clinica.main.ClinicaMain
 - **Branch:** `feat/state`
 
 ## Strategy — Alan
-- **Problema:**
+- **Problema:** `EstrategiaAtendimentoService` tinha um método por modo de atendimento (`atenderPresencial`, `atenderTelemedicina`, `atenderEmergencia`), todos com o mesmo formato. Um novo modo exigia mexer no service e no controller, e não havia como escolher o modo em tempo de execução.
 - **Arquivos:**
+    - Modificados:
+        - `service/EstrategiaAtendimentoService` (agora é o Context: `setEstrategia` + `atender`) e `controller/AtendimentoController` (método `atendimentoComEstrategia`)
+    - Criados:
+        - `strategy/EstrategiaAtendimento` (interface), `strategy/AtendimentoPresencial`, `strategy/AtendimentoTelemedicina`, `strategy/AtendimentoEmergencia`
+        - `test/br/edu/clinica/strategy/EstrategiaAtendimentoTeste` (testes)
 - **Como verificar:**
+    - Execução: a seção "Strategy — Modos de Atendimento" mostra três atendimentos diferentes do mesmo paciente (Presencial, Telemedicina com link, Emergência pulando a fila), todos pela mesma chamada `atender(p)` com a estratégia trocada entre elas.
+    - Testes:
+      ```bash
+      javac -d out $(find src test -name "*.java")
+      java -cp out br.edu.clinica.strategy.EstrategiaAtendimentoTeste
+      ```
+      Deve terminar com "Todos os testes do Strategy passaram.". O teste também cria um 4º modo (Domiciliar) sem alterar o Context.
 
 ## Observer — Luiz Luna
 - **Problema:** as notificações eram disparadas por `Runnable` anônimo, sem evento e sem saber quem reagia.
