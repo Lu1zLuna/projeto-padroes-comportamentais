@@ -46,7 +46,7 @@ java -cp out br.edu.clinica.main.ClinicaMain
         - `strategy/EstrategiaAtendimento` (interface), `strategy/AtendimentoPresencial`, `strategy/AtendimentoTelemedicina`, `strategy/AtendimentoEmergencia`
         - `test/br/edu/clinica/strategy/EstrategiaAtendimentoTeste` (testes)
 - **Como verificar:**
-    - Execução: a seção "Strategy — Modos de Atendimento" mostra três atendimentos diferentes do mesmo paciente (Presencial, Telemedicina com link, Emergência pulando a fila), todos pela mesma chamada `atender(p)` com a estratégia trocada entre elas.
+    - Execução: a seção "Strategy - Modos de Atendimento" mostra três atendimentos diferentes do mesmo paciente (Presencial, Telemedicina com link, Emergência pulando a fila), todos pela mesma chamada `atender(p)` com a estratégia trocada entre elas.
     - Testes:
       ```bash
       javac -d out $(find src test -name "*.java")
