@@ -18,9 +18,22 @@ java -cp out br.edu.clinica.main.ClinicaMain
 ---
 
 ## Iterator — João Alberto
-- **Problema:**
+- **Problema:** `FilaService` guardava um `ArrayList` e percorria só a ordem de inserção com o iterador da própria lista. Quem listava a fila conhecia a estrutura e não havia como percorrer a mesma fila por prioridade clínica sem reordenar essa lista.
 - **Arquivos:**
+    - Modificados:
+        - `service/FilaService` e `controller/AtendimentoController` (método `listarPacientesFila`)
+    - Criados:
+        - `iterator/FilaPacientes` (agregado, `Iterable<Paciente>`), `iterator/IteradorFila`, `iterator/PacienteNaFila`, `iterator/Prioridade`, `iterator/OrdemFila`
+        - `test/br/edu/clinica/iterator/FilaPacientesTeste`
 - **Como verificar:**
+    - Execução: a seção "Iterator - Fila de Pacientes" entra Clara (NORMAL), Diego (EMERGENCIA), Elena (PREFERENCIAL) e Fabio (NORMAL). Na ordem de chegada a saída é Clara, Diego, Elena, Fabio. Na ordem de prioridade é Diego, Elena, Clara, Fabio.
+    - Testes:
+      ```bash
+      javac -d out $(find src test -name "*.java")
+      java -cp out br.edu.clinica.iterator.FilaPacientesTeste
+      ```
+      Deve terminar com "Todos os testes do Iterator passaram.".
+- **Branch:** `iterator`
 
 ## Memento — *(responsável a preencher)*
 - **Problema:** 
