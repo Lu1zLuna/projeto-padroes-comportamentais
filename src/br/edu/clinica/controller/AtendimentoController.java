@@ -1,5 +1,6 @@
 package br.edu.clinica.controller;
 
+import br.edu.clinica.iterator.Prioridade;
 import br.edu.clinica.model.*;
 import br.edu.clinica.service.*;
 import br.edu.clinica.strategy.*;
@@ -38,9 +39,12 @@ public class AtendimentoController {
 
     public void listarPacientesFila(){
         view.titulo("Iterator - Fila de Pacientes");
-        filaService.adicionar(new Paciente("Clara","222"));
-        filaService.adicionar(new Paciente("Diego","333"));
+        filaService.adicionar(new Paciente("Clara","222"), Prioridade.NORMAL);
+        filaService.adicionar(new Paciente("Diego","333"), Prioridade.EMERGENCIA);
+        filaService.adicionar(new Paciente("Elena","444"), Prioridade.PREFERENCIAL);
+        filaService.adicionar(new Paciente("Fabio","555"), Prioridade.NORMAL);
         filaService.listar();
+        filaService.listarPorPrioridade();
         view.linha();
     }
 
