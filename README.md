@@ -74,4 +74,12 @@ java -cp out br.edu.clinica.main.ClinicaMain
         - `service/NotificacaoService` e `controller/NotificacaoController`
     - Criados:
         - `observer/ObservadorConsulta`, `observer/EventoConsulta`, `observer/EnfermagemObservador`, `observer/FarmaciaObservador`, `observer/AuditoriaObservador`
-- **Como verificar:** seção "Observer — Eventos e Assinantes" mostra Enfermagem e Auditoria na 1ª transição (AGENDADA→EM_ATENDIMENTO); apenas Farmácia na 2ª (EM_ATENDIMENTO→CONCLUIDA), pois Auditoria foi desinscrita.
+        - `test/br/edu/clinica/observer/ObserverTeste`
+- **Como verificar:**
+    - Execução: seção "Observer — Eventos e Assinantes" mostra Enfermagem e Auditoria na 1ª transição (AGENDADA→EM_ATENDIMENTO); apenas Farmácia na 2ª (EM_ATENDIMENTO→CONCLUIDA), pois Auditoria foi desinscrita.
+    - Testes:
+      ```bash
+      javac -d out $(find src test -name "*.java")
+      java -cp out br.edu.clinica.observer.ObserverTeste
+      ```
+      Deve terminar com "Todos os testes do Observer passaram.".
