@@ -12,7 +12,7 @@ java -cp out br.edu.clinica.main.ClinicaMain
 | Iterator | João Alberto |
 | Memento | (a definir) |
 | State | Hebert Santos |
-| Strategy | Alan |
+| Strategy | Alan Cristian |
 | Observer | Luiz Luna |
 
 ---
@@ -50,7 +50,7 @@ java -cp out br.edu.clinica.main.ClinicaMain
 - **Como verificar:** execute `br.edu.clinica.main.ClinicaMain`. A seção "State - Ciclo de Vida da Consulta" deve avançar uma consulta até `CONCLUIDA`, bloquear seu cancelamento e permitir o cancelamento de outra consulta ainda `AGENDADA`.
 - **Branch:** `feat/state`
 
-## Strategy — Alan
+## Strategy — Alan Cristian
 - **Problema:** `EstrategiaAtendimentoService` tinha um método por modo de atendimento (`atenderPresencial`, `atenderTelemedicina`, `atenderEmergencia`), todos com o mesmo formato. Um novo modo exigia mexer no service e no controller, e não havia como escolher o modo em tempo de execução.
 - **Arquivos:**
     - Modificados:
