@@ -46,8 +46,15 @@ java -cp out br.edu.clinica.main.ClinicaMain
     - Modificados:
         - `model/Consulta`, `service/EstadoConsultaService`, `controller/AtendimentoController`, `controller/NotificacaoController` e `service/NotificacaoService`
     - Criados:
-        - `model/EstadoConsulta`, `model/Agendada`, `model/EmAtendimento`, `model/Concluida`, `model/Cancelada`
+        - `model/EstadoConsulta`, `model/Agendada`, `model/EmAtendimento`, `model/Concluida`, `model/Cancelada`, `model/TransicaoInvalidaException`
+        - `test/br/edu/clinica/state/EstadoConsultaTeste`
 - **Como verificar:** execute `br.edu.clinica.main.ClinicaMain`. A seção "State - Ciclo de Vida da Consulta" deve avançar uma consulta até `CONCLUIDA`, bloquear seu cancelamento e permitir o cancelamento de outra consulta ainda `AGENDADA`.
+    - Teste automatizado:
+      ```bash
+      javac -d out $(find src test -name "*.java")
+      java -cp out br.edu.clinica.state.EstadoConsultaTeste
+      ```
+      A saída esperada termina com "Todos os testes do State passaram.".
 - **Branch:** `feat/state`
 
 ## Strategy — Alan
