@@ -10,7 +10,7 @@ java -cp out br.edu.clinica.main.ClinicaMain
 | Padrão | Responsável |
 |---|---|
 | Iterator | João Alberto |
-| Memento | (a definir) |
+| Memento | Guilherme Alencar |
 | State | Hebert Santos |
 | Strategy | Alan |
 | Observer | Luiz Luna |
@@ -35,10 +35,24 @@ java -cp out br.edu.clinica.main.ClinicaMain
       Deve terminar com "Todos os testes do Iterator passaram.".
 - **Branch:** `iterator`
 
-## Memento — *(responsável a preencher)*
-- **Problema:** 
-- **Arquivos:** 
-- **Como verificar:** 
+## Memento — Guilherme Alencar
+- **Problema:** `ProntuarioService` guardava o texto atual e uma pilha de strings. O serviço precisava conhecer o estado do prontuário para salvar e restaurar cada versão.
+- **Arquivos**
+    - Modificados
+        - `service/ProntuarioService` coordena as edições e o desfazer. `controller/AtendimentoController` demonstra a restauração em `historicoProntuario`.
+    - Criados
+        - `memento/Prontuario` (Originator) captura e restaura o próprio estado por meio de `Prontuario.Snapshot` (Memento), uma versão imutável.
+        - `memento/HistoricoProntuario` (Caretaker) guarda as versões em uma pilha. Cada desfazer retira a versão mais recente.
+        - `test/br/edu/clinica/memento/ProntuarioTeste.java`
+- **Como verificar**
+    - Execute `ClinicaMain`. A seção “Memento - Histórico / Desfazer” escreve duas entradas e, ao desfazer a segunda, exibe `[Service] (undo) Restaurado: Entrada 1: sinais vitais estáveis`.
+    - Para executar os testes no PowerShell:
+      ```powershell
+      javac -encoding UTF-8 -d out (Get-ChildItem -Path src,test -Recurse -Filter *.java).FullName
+      java -cp out br.edu.clinica.memento.ProntuarioTeste
+      ```
+      A saída termina com “Todos os testes do Memento passaram.”.
+- **Branch** `feat/memento`
 
 ## State — Hebert Santos
 - **Problema:** as transições de estado da consulta eram feitas por `String` solta em `EstadoConsultaService`, sem impedir transições inválidas.
